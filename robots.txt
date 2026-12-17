@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rodionshkurko1994-dev.github.io/viktori-coach/sitemap.xml
