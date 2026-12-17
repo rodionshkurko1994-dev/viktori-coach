@@ -99,6 +99,19 @@ nav a:not(.btn):hover{color:var(--orange)}
 @media(max-width:900px){nav a:not(.btn){display:none}nav .btn{padding:10px 18px;font-size:14px}
  .stage{margin-top:44px!important}.hero .wrap{grid-template-columns:1fr;padding:96px 0 70px;text-align:center}.hero p{margin-inline:auto}.acts{justify-content:center}
  .stage{width:min(420px,92%)}.chip{font-size:12px;padding:8px 12px}}
+@media(max-width:600px){
+ .hero{min-height:0;align-items:start}
+ header .wrap{padding:16px 0}
+ .hero .wrap{display:flex;flex-direction:column;align-items:center;gap:0;padding:78px 0 88px}
+ .hero .wrap>div:first-child{display:contents}
+ .hero h1{order:1;font-size:clamp(23px,7vw,30px);line-height:1.12}
+ .hero h1 span{font-size:13px;margin-top:10px}
+ .stage{order:2;width:min(330px,84%,42svh);min-width:230px;margin:calc(min(330px,77vw,42svh) * .13 + 10px) auto 0!important}
+ .chip{font-size:11px;padding:6px 10px}
+ .hero p{order:3;font-size:15px;line-height:1.5;margin:18px auto 20px;max-width:340px}
+ .acts{order:4;gap:10px}
+ .hero .acts .btn{padding:13px 20px;font-size:15px}
+}
 </style>
 <header><div class="wrap">
   <a class="logo" href="#top"><i></i>Вікторія</a>
