@@ -88,10 +88,10 @@ nav a:not(.btn):hover{color:var(--orange)}
 .acts{display:flex;gap:12px;flex-wrap:wrap}
 .stage{position:relative;aspect-ratio:1;width:min(560px,100%);margin-inline:auto;transform-style:preserve-3d}
 .plate{position:absolute;inset:2%;transition:transform .2s ease-out}
-.plate svg{width:100%;height:100%;display:block;filter:drop-shadow(0 26px 30px rgba(80,35,0,.22))}
+.plate svg{width:100%;height:100%;display:block}
 .spin{transform-origin:300px 300px;will-change:transform}
 .photo{position:absolute;left:2%;right:2%;top:-13%;bottom:2%;border-radius:0 0 50% 50%/0 0 42.5% 42.5%;overflow:hidden;transition:transform .2s ease-out;pointer-events:none}
-.photo img{position:absolute;left:50%;top:1.5%;height:104%;translate:-50% 0;filter:drop-shadow(0 8px 14px rgba(60,20,0,.28))}
+.photo img{position:absolute;left:50%;top:1.5%;height:104%;translate:-50% 0}
 .chip{position:absolute;background:var(--paper);border:1.5px solid var(--gold);border-radius:99px;padding:10px 17px;font-weight:700;font-size:14px;box-shadow:0 10px 24px rgba(80,35,0,.12);animation:bob 5s ease-in-out infinite}
 .chip.a{left:-2%;top:22%}.chip.b{right:-1%;top:52%;animation-delay:-1.7s}.chip.c{left:6%;bottom:8%;animation-delay:-3.2s}
 @keyframes bob{50%{translate:0 -9px}}
@@ -123,7 +123,7 @@ nav a:not(.btn):hover{color:var(--orange)}
     <div>
       <h1>Тіло, в якому ти почуваєшся впевнено<span>Вікторія, твій персональний тренер</span></h1>
       <p>Індивідуальна програма, правильна техніка і контроль прогресу. Обери зручний день та приходь на тренування.</p>
-      <div class="acts"><a class="btn" href="#booking">Записатись на тренування</a><a class="btn ghost" href="#about">Про мене</a></div>
+      <div class="acts"><a class="btn" href="#booking">Записатись на тренування</a></div>
     </div>
     <div class="stage" id="stage">
       <div class="plate"><svg viewBox="0 0 600 600" aria-hidden="true">
