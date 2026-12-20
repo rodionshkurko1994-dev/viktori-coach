@@ -24,6 +24,7 @@
 <meta name="twitter:title" content="Вікторія — персональний тренер">
 <meta name="twitter:description" content="Тіло, в якому ти почуваєшся впевнено. Запис на персональне тренування.">
 <meta name="twitter:image" content="https://rodionshkurko1994-dev.github.io/viktori-coach/assets/og.jpg">
+<script src="config.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Вікторія — персональний тренер", "description": "Персональний тренер Вікторія: індивідуальні тренувальні програми, правильна техніка, розвиток м’язів, рельєф і зниження жиру. Обери день і запишись на тренування.", "url": "https://rodionshkurko1994-dev.github.io/viktori-coach/", "image": "https://rodionshkurko1994-dev.github.io/viktori-coach/assets/og.jpg", "sameAs": ["https://www.instagram.com/viktori.coach"], "inLanguage": "uk", "areaServed": {"@type": "Country", "name": "Україна"}}</script>
 <style>
 @font-face{font-family:Unbounded;font-style:normal;font-weight:200 900;font-display:swap;src:url(assets/unbounded-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -231,13 +232,13 @@ nav a:not(.btn):hover{color:var(--orange)}
 </style>
 <section class="book" id="booking"><div class="wrap">
   <h2>Запис на тренування</h2>
-  <p class="sub">Обери день і вільну годину, а потім залиш свої дані. Вікторія підтвердить запис в Instagram. Зараз зайняті години показані для прикладу.</p>
+  <p class="sub" id="sub">Обери день і вільну годину, а потім залиш свої дані. Вікторія підтвердить запис в Instagram. Зараз зайняті години показані для прикладу.</p>
   <div class="grid">
     <div class="cal">
       <div class="mh"><button id="prev" aria-label="Попередній місяць">‹</button><h3 id="month"></h3><button id="next" aria-label="Наступний місяць">›</button></div>
       <div class="wk"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span></div>
       <div class="days" id="days"></div>
-      <p class="legend">Помаранчева смужка показує, скільки годин ще вільно. Неділя вихідна.</p>
+      <p class="legend" id="legend">Помаранчева смужка показує, скільки годин ще вільно. Неділя вихідна.</p>
       <div id="slotbox"><h4 id="dayname"></h4><div class="slots" id="slots"></div></div>
     </div>
     <div class="form" id="formcard">
@@ -256,15 +257,16 @@ nav a:not(.btn):hover{color:var(--orange)}
           <label class="f"><span>Травми чи обмеження <em>(якщо є)</em></span><textarea id="health" placeholder="Наприклад, болить коліно"></textarea></label>
         </div>
         <label class="f"><span>Коментар <em>(необовʼязково)</em></span><input id="note"></label>
+        <input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <p id="err" role="alert" hidden></p>
         <button class="btn">Записатись</button>
       </form>
       <div id="done" hidden>
-        <h3>Залишився один крок</h3>
-        <span>Скопіюй заявку і надішли її Вікторії в Direct. Вона підтвердить твій час.</span>
+        <h3 id="doneT">Залишився один крок</h3>
+        <span id="doneS">Скопіюй заявку і надішли її Вікторії в Direct. Вона підтвердить твій час.</span>
         <pre id="msg"></pre>
         <button class="btn ghost" id="copy" type="button">Скопіювати заявку</button>
-        <a class="btn" href="https://ig.me/m/viktori.coach" target="_blank" rel="noopener">Відкрити Direct</a>
+        <a class="btn" id="direct" href="https://ig.me/m/viktori.coach" target="_blank" rel="noopener">Відкрити Direct</a>
         <button class="btn ghost" id="back" type="button">Змінити дані</button>
       </div>
     </div>
@@ -370,23 +372,23 @@ document.querySelectorAll('.gear button').forEach(b=>b.onclick=()=>{b.classList.
   lb.onkeydown=e=>{if(e.key=='ArrowLeft')show(i-1);if(e.key=='ArrowRight')show(i+1)};
 })();
 
-/* booking. Розклад: робочі години та зайняті слоти */
-const HOURS={1:8,2:8,3:8,4:8,5:8,6:5};            // скільки слотів у день тижня (0 = неділя, вихідна)
-const TIMES=['08:00','09:30','11:00','12:30','15:00','16:30','18:00','19:30'];
-const BUSY={};                                     // реальні зайняті: {'2026-12-21':['09:30','18:00']}
-const DEMO=true;
+/* booking. Адреса бекенду береться з config.js; без неї сайт працює в демо-режимі */
+const API=(typeof window.VIKTORIA_API=='string'?window.VIKTORIA_API:'').trim(), DEMO=!API;
+const T=['08:00','09:30','11:00','12:30','15:00','16:30','18:00','19:30'];
+let SCHEDULE={0:[],1:T,2:T,3:T,4:T,5:T,6:T.slice(0,5)};   // години по днях тижня (0 = неділя); у бойовому режимі приходять із сервера
+let BUSY={};                                              // зайняті: {'2026-12-21':['09:30','18:00']}
 const M=['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
 const G=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
 const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function slotsFor(d){
-  return TIMES.slice(0,HOURS[d.getDay()]||0).map((t,i)=>{
+  return (SCHEDULE[d.getDay()]||[]).map((t,i)=>{
     const [h,m]=t.split(':'); const past=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m)<=now;
     let busy=(BUSY[key(d)]||[]).includes(t);
     if(DEMO) busy=(d.getDate()*7+i*5+d.getMonth())%11<4;
     return {t,off:past||busy}});
 }
-let view=new Date(today.getFullYear(),today.getMonth(),1), day=null, time=null, mode='new';
+let view=new Date(today.getFullYear(),today.getMonth(),1), day=null, time=null, mode='new', picked=false, loaded=false;
 const free=d=>slotsFor(d).filter(s=>!s.off).length;
 function firstFree(){for(let i=0;i<60;i++){const d=new Date(today);d.setDate(d.getDate()+i);if(free(d))return d}return today}
 function draw(){
@@ -404,7 +406,7 @@ function draw(){
     if(d>=today&&all.length&&!fr)b.classList.add('full');
     if(day&&key(d)==key(day))b.classList.add('on');
     b.setAttribute('aria-label',i+' '+G[d.getMonth()]+', вільних годин: '+fr);
-    b.onclick=()=>{day=d;time=null;draw()};
+    b.onclick=()=>{day=d;time=null;picked=true;draw()};
     box.appendChild(b);
   }
   $('#dayname').textContent=day?day.getDate()+' '+G[day.getMonth()]+', вільні та зайняті години':'Обери день';
@@ -417,29 +419,60 @@ function draw(){
   p.textContent=time?day.getDate()+' '+G[day.getMonth()]+' о '+time:'Час ще не вибрано';
 }
 day=firstFree();view=new Date(day.getFullYear(),day.getMonth(),1);draw();
+const LEG=$('#legend').textContent;
+async function loadState(){
+  if(DEMO)return;
+  const lg=$('#legend');
+  try{
+    const r=await fetch(API+'?action=state',{cache:'no-store'}),j=await r.json();
+    if(!j.ok)throw 0;
+    SCHEDULE=j.schedule;BUSY=j.busy;lg.textContent=LEG;
+  }catch(e){lg.textContent='Не вдалося завантажити вільні години. Онови сторінку.'}
+  if(!picked){day=firstFree();view=new Date(day.getFullYear(),day.getMonth(),1)}
+  if(time&&!(day&&slotsFor(day).some(x=>x.t==time&&!x.off)))time=null;
+  loaded=true;draw();
+}
+if(!DEMO){$('#sub').textContent='Обери день і вільну годину, а потім залиш свої дані. Вікторія підтвердить запис і напише тобі.';$('#legend').textContent='Завантажую вільні години…';loadState()}
 $('#prev').onclick=()=>{view.setMonth(view.getMonth()-1);draw()};
 $('#next').onclick=()=>{view.setMonth(view.getMonth()+1);draw()};
 function setMode(m){mode=m;$('#more').hidden=m=='old';
   document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==m))}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
-$('#f').onsubmit=e=>{e.preventDefault();
+function burst(){
+  if(calm)return;const r=$('#formcard').getBoundingClientRect();
+  for(let i=0;i<36;i++){const s=document.createElement('i');s.className='spark';
+    s.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+90}px;background:${['#FF5B0A','#BF9740','#0D0C0A'][i%3]}`;
+    document.body.appendChild(s);const an=Math.random()*6.28,q=80+Math.random()*190;
+    s.animate([{},{transform:`translate(${Math.cos(an)*q}px,${Math.sin(an)*q+120}px) scale(.2)`,opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>s.remove();}
+}
+$('#f').onsubmit=async e=>{e.preventDefault();
   const v=id=>$('#'+id).value.trim(), err=$('#err');
   let bad=!time?'Обери день і вільну годину в календарі.':!v('name')?'Напиши, як тебе звати.':!v('contact')?'Залиш телефон або нік в Instagram.':'';
   err.hidden=!bad;err.textContent=bad;if(bad)return;
-  let L=['Привіт, Вікторіє! Хочу записатись на тренування.',
-    'Коли: '+$('#picked').textContent,'Імʼя: '+v('name'),'Звʼязок: '+v('contact'),
-    mode=='new'?'Я вперше':'Я вже тренуюсь у тебе'];
-  if(mode=='new'){if(v('age'))L.push('Вік: '+v('age'));L.push('Досвід: '+v('exp'),'Ціль: '+v('goal'));if(v('health'))L.push('Травми/обмеження: '+v('health'))}
-  if(v('note'))L.push('Коментар: '+v('note'));
-  $('#msg').textContent=L.join('\n');$('#f').hidden=true;$('#done').hidden=false;$('#copy').textContent='Скопіювати заявку';
-  if(!calm){const r=$('#formcard').getBoundingClientRect();
-    for(let i=0;i<36;i++){const s=document.createElement('i');s.className='spark';
-      s.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+90}px;background:${['#FF5B0A','#BF9740','#0D0C0A'][i%3]}`;
-      document.body.appendChild(s);const an=Math.random()*6.28,q=80+Math.random()*190;
-      s.animate([{},{transform:`translate(${Math.cos(an)*q}px,${Math.sin(an)*q+120}px) scale(.2)`,opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>s.remove();}}
+  if(DEMO){
+    let L=['Привіт, Вікторіє! Хочу записатись на тренування.',
+      'Коли: '+$('#picked').textContent,'Імʼя: '+v('name'),'Звʼязок: '+v('contact'),
+      mode=='new'?'Я вперше':'Я вже тренуюсь у тебе'];
+    if(mode=='new'){if(v('age'))L.push('Вік: '+v('age'));L.push('Досвід: '+v('exp'),'Ціль: '+v('goal'));if(v('health'))L.push('Травми/обмеження: '+v('health'))}
+    if(v('note'))L.push('Коментар: '+v('note'));
+    $('#msg').textContent=L.join('\n');$('#f').hidden=true;$('#done').hidden=false;$('#copy').textContent='Скопіювати заявку';
+    burst();return;
+  }
+  const btn=$('#f .btn');btn.disabled=true;btn.textContent='Надсилаю…';
+  const body={action:'book',mode,date:key(day),time,name:v('name'),contact:v('contact'),note:v('note'),website:$('#website').value};
+  if(mode=='new')Object.assign(body,{age:v('age'),exp:v('exp'),goal:v('goal'),health:v('health')});
+  let j;
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});j=await r.json()}
+  catch(x){j={ok:false,message:'Не вдалося надіслати заявку. Перевір інтернет і спробуй ще раз.'}}
+  btn.disabled=false;btn.textContent='Записатись';
+  if(!j.ok){err.hidden=false;err.textContent=j.message||'Не вдалося надіслати заявку. Спробуй ще раз.';if(j.error=='taken'){time=null;loadState()}return}
+  $('#doneT').textContent='Заявку надіслано';
+  $('#doneS').textContent=$('#picked').textContent+'. Година вже за тобою, Вікторія підтвердить запис і напише тобі.';
+  $('#msg').hidden=true;$('#copy').hidden=true;$('#direct').textContent='Написати в Direct';$('#back').textContent='Записатись ще раз';
+  $('#f').hidden=true;$('#done').hidden=false;time=null;burst();loadState();
 };
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#msg').textContent);$('#copy').textContent='Скопійовано'}catch{$('#copy').textContent='Виділи текст і скопіюй вручну'}};
-$('#back').onclick=()=>{$('#done').hidden=true;$('#f').hidden=false};
+$('#back').onclick=()=>{$('#done').hidden=true;$('#f').hidden=false;$('#err').hidden=true};
 window.claude?.hot?.snapshot?.(()=>({mode,time,day:day&&key(day),v:Object.fromEntries(['name','contact','age','exp','goal','health','note'].map(i=>[i,$('#'+i).value]))}));
 const boot=s=>{if(!s||!s.v)return;Object.entries(s.v).forEach(([i,x])=>$('#'+i).value=x);setMode(s.mode);if(s.day){const [y,m,dd]=s.day.split('-');day=new Date(y,m-1,dd);view=new Date(y,m-1,1);time=s.time}draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);

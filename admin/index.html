@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Адмінка. Вікторія</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script src="../config.js"></script>
+<style>
+@font-face{font-family:Unbounded;font-weight:200 900;font-display:swap;src:url(../assets/unbounded-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Unbounded;font-weight:200 900;font-display:swap;src:url(../assets/unbounded-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}
+@font-face{font-family:Manrope;font-weight:200 900;font-display:swap;src:url(../assets/manrope-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;font-weight:200 900;font-display:swap;src:url(../assets/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}
+:root{--ivory:#FBF8EE;--paper:#FFFDF6;--ink:#0D0C0A;--orange:#FF5B0A;--gold:#BF9740;--mute:#69645A;--line:#E5DECB;--red:#B3261E}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--ivory);color:var(--ink);font:500 16px/1.55 Manrope,system-ui,sans-serif;min-height:100svh}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;margin:0;line-height:1.15}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:99px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:700 15px Manrope,sans-serif;cursor:pointer;text-decoration:none;transition:background .2s,border-color .2s}
+.btn:hover:not(:disabled){background:var(--orange);border-color:var(--orange)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.danger{background:transparent;color:var(--red);border-color:var(--red)}
+.btn.danger:hover:not(:disabled){background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.s{padding:9px 16px;font-size:14px}
+input,select,textarea{font:500 16px Manrope,sans-serif;color:var(--ink);padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--ivory);width:100%}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--orange)}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+label em{font-style:normal;font-weight:500;color:var(--mute)}
+.err{color:var(--red);font-weight:700;font-size:14px;margin:0}
+
+/* вхід */
+#login{min-height:100svh;display:grid;place-items:center;padding:20px}
+.lcard{width:min(420px,100%);background:var(--paper);border:1.5px solid var(--ink);border-radius:28px;padding:30px;box-shadow:8px 8px 0 var(--orange);display:grid;gap:16px}
+.lcard h1{font-size:28px}
+.lcard p{margin:0;color:var(--mute)}
+.dot{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,var(--ivory) 0 5px,var(--gold) 5.5px 7px,var(--orange) 7.5px);box-shadow:0 0 0 2px var(--ink)}
+
+/* застосунок */
+.wrap{width:min(1040px,100% - 32px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.top .l{display:flex;align-items:center;gap:12px}
+.top h1{font-size:20px}
+.top .r{display:flex;gap:8px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1.5px solid var(--line);background:var(--paper);border-radius:99px;padding:10px 18px;font:700 15px Manrope,sans-serif;color:var(--ink);cursor:pointer;display:flex;gap:8px;align-items:center}
+.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.badge{min-width:22px;height:22px;border-radius:99px;background:var(--orange);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 6px}
+main{padding-bottom:80px}
+.day{font:700 14px Unbounded,sans-serif;margin:26px 0 10px;color:var(--mute)}
+.list{display:grid;gap:12px}
+.empty{padding:44px 20px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:22px}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:22px;padding:18px 20px;display:grid;gap:10px;border-left-width:6px}
+.card.pending{border-left-color:var(--orange)}
+.card.confirmed{border-left-color:var(--gold)}
+.card.blocked{border-left-color:#9B9486;background:#F3EFE2}
+.card.cancelled{border-left-color:var(--line);opacity:.7}
+.row1{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.when{font:700 18px Unbounded,sans-serif}
+.when small{font:600 14px Manrope,sans-serif;color:var(--mute);margin-right:8px}
+.st{font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px;border:1.5px solid var(--line)}
+.st.pending{border-color:var(--orange);color:#B53D00}.st.confirmed{border-color:var(--gold);color:#7A5C12}
+.who{font-weight:700;font-size:17px}
+.who a{color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 8px}
+.meta span{font-size:14px;background:var(--ivory);border:1px solid var(--line);border-radius:99px;padding:3px 12px}
+.health{font-size:14px;border-left:3px solid var(--orange);padding-left:10px}
+.note{font-size:14px;color:var(--mute)}
+.small{font-size:13px;color:var(--mute)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.panel{background:var(--paper);border:1.5px solid var(--line);border-radius:24px;padding:22px;display:grid;gap:16px;max-width:620px}
+.panel h2{font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 16px;border-radius:12px;border:1.5px solid var(--ink);background:none;font:700 15px Manrope,sans-serif;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--orange);border-color:var(--orange)}
+.chip:disabled{border-color:transparent;background:#EEE9DA;color:#9B9486;text-decoration:line-through;cursor:not-allowed}
+.sched{display:grid;grid-template-columns:44px 1fr;gap:8px 12px;align-items:center}
+.sched b{font-family:Unbounded,sans-serif;font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--ink);color:var(--paper);padding:12px 22px;border-radius:99px;font-weight:700;font-size:15px;z-index:20;max-width:calc(100% - 32px);transition:opacity .25s}
+#toast.bad{background:var(--red)}
+dialog{border:1.5px solid var(--ink);border-radius:24px;padding:24px;background:var(--paper);color:var(--ink);max-width:min(420px,calc(100% - 32px));box-shadow:8px 8px 0 var(--orange)}
+dialog::backdrop{background:rgba(13,12,10,.55)}
+dialog p{margin:0 0 18px;font-weight:700}
+dialog .acts{justify-content:flex-end}
+@media(max-width:600px){.card{padding:16px}.acts .btn{flex:1}.two{grid-template-columns:1fr}.top .r .btn{padding:9px 14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <form class="lcard" id="lf">
+    <div class="dot"></div>
+    <h1>Адмінка</h1>
+    <p id="lmsg">Тут записи на тренування. Введи пароль.</p>
+    <label>Пароль<input id="pw" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="lerr" role="alert" hidden></p>
+    <button class="btn" id="lbtn">Увійти</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <div class="wrap">
+    <div class="top">
+      <div class="l"><div class="dot"></div><h1>Записи</h1></div>
+      <div class="r"><button class="btn ghost s" id="refresh">Оновити</button><button class="btn ghost s" id="out">Вийти</button></div>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <main id="main"></main>
+  </div>
+</div>
+
+<dialog id="ask"><p id="askT"></p><div class="acts"><button class="btn ghost s" id="askNo">Ні</button><button class="btn s" id="askYes">Так</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const API=(typeof window.VIKTORIA_API=='string'?window.VIKTORIA_API:'').trim();
+const WD=['Нд','Пн','Вт','Ср','Чт','Пт','Сб'],WDN=['Пн','Вт','Ср','Чт','Пт','Сб','Нд'],MO=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+const STATUS={pending:'Очікує підтвердження',confirmed:'Підтверджено',blocked:'Час закрито',cancelled:'Скасовано'};
+let PW='',D=null,tab='new',AD={date:'',times:new Set(),name:'',contact:'',note:''},busyFlag=false;
+
+const h=(t,a,...k)=>{const e=document.createElement(t);for(const x in a||{}){if(a[x]==null||a[x]===false)continue;if(x=='class')e.className=a[x];else if(x.startsWith('on'))e[x]=a[x];else e.setAttribute(x,a[x])}k.flat(Infinity).forEach(c=>c!=null&&c!==false&&e.append(c));return e};
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const dlabel=s=>{const d=parse(s);return WD[d.getDay()]+', '+d.getDate()+' '+MO[d.getMonth()]};
+const wdOf=s=>parse(s).getDay();
+
+function toast(m,bad){const t=$('#toast');t.textContent=m;t.className=bad?'bad':'';t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600)}
+function ask(text){return new Promise(res=>{$('#askT').textContent=text;const d=$('#ask');d.showModal();const done=v=>{d.close();res(v)};$('#askYes').onclick=()=>done(true);$('#askNo').onclick=()=>done(false);d.oncancel=()=>res(false)})}
+
+async function call(action,extra){
+  try{
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,password:PW,...extra})});
+    return await r.json();
+  }catch(e){return{ok:false,error:'net',message:'Немає звʼязку із сервером. Перевір інтернет.'}}
+}
+
+/* вхід */
+if(!API){$('#lmsg').textContent='Адмінка ще не підключена до сервера. Додай адресу скрипта в config.js, і тут зʼявиться вхід.';$('#pw').disabled=true;$('#lbtn').disabled=true}
+$('#lf').onsubmit=async e=>{e.preventDefault();PW=$('#pw').value;$('#lbtn').disabled=true;$('#lbtn').textContent='Заходжу…';
+  const ok=await load(true);$('#lbtn').disabled=false;$('#lbtn').textContent='Увійти';
+  if(!ok){PW='';$('#pw').select()}else{try{sessionStorage.setItem('vk-admin',PW)}catch(x){}$('#pw').value=''}};
+$('#out').onclick=()=>logout();
+function logout(msg){PW='';D=null;try{sessionStorage.removeItem('vk-admin')}catch(x){}$('#app').hidden=true;$('#login').hidden=false;if(msg){$('#lerr').textContent=msg;$('#lerr').hidden=false}}
+$('#refresh').onclick=async()=>{await load();toast('Оновлено')};
+
+async function load(fromLogin){
+  const r=await call('list');
+  if(!r.ok){
+    if(fromLogin){$('#lerr').textContent=r.message||'Не вдалося увійти.';$('#lerr').hidden=false}
+    else if(r.error=='auth')logout('Сесія закінчилась. Увійди ще раз.');
+    else toast(r.message||'Помилка',true);
+    return false;
+  }
+  D=r;$('#lerr').hidden=true;$('#login').hidden=true;$('#app').hidden=false;
+  if(!AD.date)AD.date=r.today;
+  render();return true;
+}
+
+/* вкладки */
+const pendingN=()=>D.bookings.filter(b=>b.status=='pending'&&b.date>=D.today).length;
+function render(){
+  const tabs=[['new','Заявки'],['plan','Розклад'],['add','Додати'],['sched','Графік'],['arch','Архів']];
+  const bar=$('#tabs');bar.replaceChildren(...tabs.map(([k,t])=>h('button',{role:'tab','aria-selected':String(tab==k),onclick:()=>{tab=k;render()}},t,k=='new'&&pendingN()?h('span',{class:'badge'},String(pendingN())):null)));
+  const m=$('#main');m.replaceChildren(({new:vNew,plan:vPlan,add:vAdd,sched:vSched,arch:vArch})[tab]());
+}
+
+function contactEl(c){
+  if(!c)return null;
+  if(/^\+?[\d\s()-]{7,20}$/.test(c))return h('a',{href:'tel:'+c.replace(/[^\d+]/g,'')},c);
+  if(/^@?[A-Za-z0-9._]{1,30}$/.test(c))return h('a',{href:'https://instagram.com/'+c.replace('@',''),target:'_blank',rel:'noopener'},c);
+  return document.createTextNode(c);
+}
+
+async function act(action,id,confirmText,okText){
+  if(confirmText&&!(await ask(confirmText)))return;
+  const r=await call(action,{id});
+  if(r.ok){toast(okText||'Готово');await load()}else toast(r.message||'Не вийшло',true);
+}
+
+function card(b){
+  const a=[];
+  if(b.status=='pending')a.push(h('button',{class:'btn s',onclick:()=>act('confirm',b.id,null,'Запис підтверджено')},'Підтвердити'));
+  if(b.status=='pending'||b.status=='confirmed')a.push(h('button',{class:'btn danger s',onclick:()=>act('cancel',b.id,'Скасувати запис і звільнити час?','Запис скасовано')},'Скасувати'));
+  if(b.status=='blocked')a.push(h('button',{class:'btn ghost s',onclick:()=>act('delete',b.id,'Відкрити цей час для запису?','Час відкрито')},'Відкрити час'));
+  if(b.status=='cancelled')a.push(h('button',{class:'btn danger s',onclick:()=>act('delete',b.id,'Видалити запис назавжди?','Видалено')},'Видалити'));
+  const isBlock=b.status=='blocked';
+  const meta=[b.type=='new'?'Новий клієнт':b.type=='old'?'Постійний клієнт':null,b.age?b.age+' р.':null,b.exp,b.goal].filter(Boolean);
+  return h('div',{class:'card '+b.status},
+    h('div',{class:'row1'},h('div',{class:'when'},h('small',{},dlabel(b.date)),b.time),h('span',{class:'st '+b.status},STATUS[b.status])),
+    isBlock?null:h('div',{class:'who'},b.name,b.contact?' ':null,contactEl(b.contact)),
+    !isBlock&&meta.length?h('div',{class:'meta'},meta.map(x=>h('span',{},x))):null,
+    b.health?h('div',{class:'health'},'Травми та обмеження: '+b.health):null,
+    b.note?h('div',{class:isBlock?'who':'note'},isBlock?'Зайнято: '+b.note:'Коментар: '+b.note):null,
+    isBlock&&!b.note?h('div',{class:'small'},'Закрито вручну'):null,
+    h('div',{class:'small'},'Створено '+b.created),
+    a.length?h('div',{class:'acts'},a):null);
+}
+const list=(items,empty)=>items.length?h('div',{class:'list'},items.map(card)):h('div',{class:'empty'},empty);
+
+function vNew(){
+  const items=D.bookings.filter(b=>b.status=='pending'&&b.date>=D.today);
+  return list(items,'Нових заявок немає. Коли хтось запишеться на сайті, заявка зʼявиться тут, і прийде лист на пошту.');
+}
+function vPlan(){
+  const items=D.bookings.filter(b=>b.date>=D.today&&b.status!='cancelled');
+  if(!items.length)return h('div',{class:'empty'},'Попереду записів немає.');
+  const days=[...new Set(items.map(b=>b.date))];
+  return h('div',{},days.map(d=>[h('div',{class:'day'},dlabel(d)),h('div',{class:'list'},items.filter(b=>b.date==d).map(card))]));
+}
+function vArch(){
+  const items=D.bookings.filter(b=>b.date<D.today||b.status=='cancelled').reverse();
+  return list(items,'Архів порожній. Тут зʼявляться минулі та скасовані записи за останні 45 днів.');
+}
+
+function vAdd(){
+  const slotsBox=h('div',{class:'chips'});
+  const nameI=h('input',{value:AD.name,autocomplete:'off',oninput:e=>AD.name=e.target.value});
+  const contI=h('input',{value:AD.contact,autocomplete:'off',oninput:e=>AD.contact=e.target.value,placeholder:'+380… або @nickname'});
+  const noteI=h('input',{value:AD.note,autocomplete:'off',oninput:e=>AD.note=e.target.value});
+  const dateI=h('input',{type:'date',value:AD.date,min:D.today,onchange:e=>{AD.date=e.target.value||D.today;AD.times=new Set();paint()}});
+  const bC=h('button',{class:'btn',type:'button'},'Записати клієнта');
+  const bB=h('button',{class:'btn ghost',type:'button'},'Закрити вибрані години');
+  const bD=h('button',{class:'btn ghost',type:'button'},'Закрити весь день');
+  function paint(){
+    const times=D.schedule[wdOf(AD.date)]||[];
+    const taken=new Set(D.bookings.filter(b=>b.date==AD.date&&b.status!='cancelled').map(b=>b.time));
+    slotsBox.replaceChildren(...(times.length?times.map(t=>h('button',{type:'button',class:'chip','aria-pressed':String(AD.times.has(t)),disabled:taken.has(t)?'':null,onclick:()=>{AD.times.has(t)?AD.times.delete(t):AD.times.add(t);paint()}},t)):[h('span',{class:'small'},'У цей день за графіком немає годин. Змінити це можна на вкладці «Графік».')]));
+    bC.disabled=AD.times.size!=1;bB.disabled=!AD.times.size;bD.disabled=!times.length;
+  }
+  async function send(action,extra,okText){
+    [bC,bB,bD].forEach(b=>b.disabled=true);
+    const r=await call(action,{date:AD.date,note:AD.note,...extra});
+    if(r.ok){toast(okText);AD.times=new Set();AD.name='';AD.contact='';AD.note='';await load()}
+    else{toast(r.message||'Не вийшло',true);paint()}
+  }
+  bC.onclick=()=>{if(!AD.name.trim())return toast('Напиши імʼя клієнта',true);send('addClient',{time:[...AD.times][0],name:AD.name,contact:AD.contact},'Клієнта записано')};
+  bB.onclick=()=>send('block',{times:[...AD.times]},'Години закрито');
+  bD.onclick=async()=>{if(await ask('Закрити весь день '+dlabel(AD.date)+'? Вільні години стануть недоступні для запису.'))send('block',{allDay:true},'День закрито')};
+  paint();
+  return h('div',{class:'panel'},
+    h('h2',{},'Додати запис або закрити час'),
+    h('label',{},'Дата',dateI),
+    h('div',{},h('div',{class:'small',style:'margin-bottom:8px'},'Години (сірі вже зайняті)'),slotsBox),
+    h('div',{class:'two'},h('label',{},'Імʼя клієнта',nameI),h('label',{},h('span',{},'Звʼязок ',h('em',{},'(необовʼязково)')),contI)),
+    h('label',{},h('span',{},'Нотатка ',h('em',{},'(необовʼязково)')),noteI),
+    h('div',{class:'acts'},bC,bB,bD),
+    h('div',{class:'small'},'«Записати клієнта» додає підтверджений запис в одну вибрану годину. «Закрити» ховає години від запису на сайті.'));
+}
+
+function vSched(){
+  const inputs=[];
+  const rows=[1,2,3,4,5,6,0].map(d=>{const i=h('input',{value:(D.schedule[d]||[]).join(', '),placeholder:'вихідний','aria-label':WD[d]});inputs[d]=i;return[h('b',{},WD[d]),i]});
+  const save=h('button',{class:'btn',type:'button'},'Зберегти графік');
+  save.onclick=async()=>{
+    const sch={};
+    for(let d=0;d<7;d++)sch[d]=inputs[d].value.split(/[\s,;]+/).filter(Boolean).map(t=>/^\d:\d{2}$/.test(t)?'0'+t:t);
+    save.disabled=true;const r=await call('setSchedule',{schedule:sch});save.disabled=false;
+    if(r.ok){toast('Графік збережено');await load()}else toast(r.message||'Не вийшло',true);
+  };
+  return h('div',{class:'panel'},
+    h('h2',{},'Робочі години'),
+    h('div',{class:'small'},'Через кому, у форматі 09:30. Кожна година це окреме тренування на '+D.duration+' хв. Порожньо означає вихідний. Уже створені записи графік не чіпає.'),
+    h('div',{class:'sched'},rows.flat()),save);
+}
+
+/* автооновлення */
+setInterval(()=>{if(PW&&!document.hidden)load()},60000);
+document.addEventListener('visibilitychange',()=>{if(PW&&!document.hidden)load()});
+try{const s=sessionStorage.getItem('vk-admin');if(s&&API){PW=s;load(false).then(ok=>{if(!ok)PW=''})}}catch(x){}
+</script>
+</body>
+</html>
