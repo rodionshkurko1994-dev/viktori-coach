@@ -21,8 +21,8 @@ const DAY_OFF_WORDS = /вихідн|відпустк|не працю|зайня�
 
 const COLS = ['id', 'created', 'date', 'time', 'status', 'type', 'name', 'contact', 'age', 'exp', 'goal', 'health', 'note', 'eventId'];
 const ACTIVE = ['pending', 'confirmed', 'blocked'];
-const T = ['08:00', '09:30', '11:00', '12:30', '15:00', '16:30', '18:00', '19:30'];
-const DEFAULT_SCHEDULE = { 0: [], 1: T, 2: T, 3: T, 4: T, 5: T, 6: T.slice(0, 5) };
+const T = ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00'];
+const DEFAULT_SCHEDULE = { 0: T, 1: T, 2: T, 3: T, 4: T, 5: T, 6: T };
 
 /* ---------- вхідні точки ---------- */
 
